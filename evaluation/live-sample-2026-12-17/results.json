@@ -1,0 +1,239 @@
+{
+  "created_utc": "2026-12-17T12:40:01.927318+00:00",
+  "settings": {
+    "gemini_model": "gemini-3.5-flash-lite",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_words": 100,
+    "chunk_overlap": 16,
+    "top_k": 4,
+    "min_similarity": 0.3,
+    "with_judge": true
+  },
+  "summary": {
+    "questions": 3,
+    "hits": 2,
+    "eligible_questions": 2,
+    "retrieval_hit_rate": 1.0,
+    "supported_claims": 3,
+    "judged_claims": 3,
+    "faithfulness": 1.0,
+    "judge_status_counts": {
+      "scored": 2,
+      "abstained": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "q14",
+      "question": "In a catalog update, when should I invalidate the Redis entry and what race remains?",
+      "expected_document_ids": [
+        "redis-cache-aside"
+      ],
+      "expected_answer": "Delete after committing the database write. An in-flight reader may still refill stale data, whose lifetime a TTL bounds.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.5858254432678223
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.5098402500152588
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.466004878282547
+        },
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.3971558213233948
+        }
+      ],
+      "hit": true,
+      "answer_status": "answered",
+      "answer": "You should delete the cached product key after committing the catalog update. [redis-cache-aside#2] Even when you delete the key after the commit, a race remains with an already-running reader. [redis-cache-aside#2]",
+      "claims": [
+        {
+          "text": "You should delete the cached product key after committing the catalog update.",
+          "chunk_id": "redis-cache-aside#2",
+          "quote": "Commit the catalog update before deleting the cached product key."
+        },
+        {
+          "text": "Even when you delete the key after the commit, a race remains with an already-running reader.",
+          "chunk_id": "redis-cache-aside#2",
+          "quote": "Even deletion after commit leaves a race with an already-running reader."
+        }
+      ],
+      "judge_status": "scored",
+      "verdicts": [
+        {
+          "claim_number": 1,
+          "label": "supported",
+          "reason": "The passage states to commit the catalog update before deleting the cached product key."
+        },
+        {
+          "claim_number": 2,
+          "label": "supported",
+          "reason": "The passage explicitly states that even deletion after commit leaves a race with an already-running reader."
+        }
+      ],
+      "faithfulness": 1.0,
+      "error": null
+    },
+    {
+      "id": "q19",
+      "question": "What HTTP precondition prevents a second editor from overwriting a newer description?",
+      "expected_document_ids": [
+        "rest-conditional"
+      ],
+      "expected_answer": "Send the strong ETag in If-Match. Atomically check the version and use HTTP 412 on a stale edit.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-conditional#2",
+          "document_id": "rest-conditional",
+          "score": 0.5366054177284241
+        },
+        {
+          "chunk_id": "rest-conditional#1",
+          "document_id": "rest-conditional",
+          "score": 0.5104196071624756
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.2923929691314697
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.2775384187698364
+        }
+      ],
+      "hit": true,
+      "answer_status": "answered",
+      "answer": "The client sends the resource version's ETag in the If-Match header when updating to prevent overwriting a newer version. [rest-conditional#1]",
+      "claims": [
+        {
+          "text": "The client sends the resource version's ETag in the If-Match header when updating to prevent overwriting a newer version.",
+          "chunk_id": "rest-conditional#1",
+          "quote": "The client sends that tag in If-Match when updating."
+        }
+      ],
+      "judge_status": "scored",
+      "verdicts": [
+        {
+          "claim_number": 1,
+          "label": "supported",
+          "reason": "The passages state that the client reads a strong ETag identifying a resource version and sends that tag in If-Match when updating, which prevents overwriting if another client changed the version in the meantime."
+        }
+      ],
+      "faithfulness": 1.0,
+      "error": null
+    },
+    {
+      "id": "q36",
+      "question": "What is the exact Redis memory limit configured in my production cluster?",
+      "expected_document_ids": [],
+      "expected_answer": "Abstain. The corpus describes eviction and limits but contains no measurements or deployment configuration for this cluster.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.4823615550994873
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.4809185862541199
+        },
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.32579922676086426
+        },
+        {
+          "chunk_id": "fastapi-lifespan#2",
+          "document_id": "fastapi-lifespan",
+          "score": 0.3204364478588104
+        }
+      ],
+      "hit": null,
+      "answer_status": "insufficient_context",
+      "answer": "The available documents do not contain enough information to answer this question.",
+      "claims": [],
+      "judge_status": "abstained",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": null
+    }
+  ],
+  "context": {
+    "redis-cache-aside#1": {
+      "chunk_id": "redis-cache-aside#1",
+      "document_id": "redis-cache-aside",
+      "title": "Reading a catalog through a cache",
+      "section": "Read through the application",
+      "path": "data/documents/redis-cache-aside.md",
+      "text": "In cache-aside the application checks Redis for a product first. On a miss it reads the authoritative database, stores the result with a time to live, then returns it. Pick a lifetime that reflects how long a stale catalog entry is acceptable. A cache outage can send many concurrent misses to the database, so size the fallback path deliberately."
+    },
+    "redis-expiration#2": {
+      "chunk_id": "redis-expiration#2",
+      "document_id": "redis-expiration",
+      "title": "Expiry and memory eviction in Redis",
+      "section": "Keep a cache miss recoverable",
+      "path": "data/documents/redis-expiration.md",
+      "text": "A worker caching a thumbnail lookup for an hour must still be able to recreate it after five minutes. Track evicted_keys and expired_keys separately when investigating early misses. A rise in evictions under load points to memory capacity or policy. Changing the TTL alone may do little if large new entries keep displacing older ones."
+    },
+    "redis-cache-aside#2": {
+      "chunk_id": "redis-cache-aside#2",
+      "document_id": "redis-cache-aside",
+      "title": "Reading a catalog through a cache",
+      "section": "Invalidate after a write",
+      "path": "data/documents/redis-cache-aside.md",
+      "text": "Commit the catalog update before deleting the cached product key. Deleting first lets a reader refill the cache from the old committed record while the writer is still working. Even deletion after commit leaves a race with an already-running reader. A bounded lifetime limits how long a late stale refill can survive."
+    },
+    "redis-expiration#1": {
+      "chunk_id": "redis-expiration#1",
+      "document_id": "redis-expiration",
+      "title": "Expiry and memory eviction in Redis",
+      "section": "Two reasons a key disappears",
+      "path": "data/documents/redis-expiration.md",
+      "text": "A TTL sets a time limit on a key's logical lifetime. Eviction responds to memory pressure when Redis reaches its configured maxmemory limit. An evictable cache key can disappear before its TTL runs out. A noeviction configuration can reject memory-growing writes when memory is full, even if some keys will expire later."
+    },
+    "rest-conditional#2": {
+      "chunk_id": "rest-conditional#2",
+      "document_id": "rest-conditional",
+      "title": "Conditional writes with entity tags",
+      "section": "Resolve an editing conflict",
+      "path": "data/documents/rest-conditional.md",
+      "text": "Two editors load revision 8 of a product description. The first update creates revision 9. The second editor's request with the revision 8 tag must not overwrite it. Fetch the latest representation and let the editor reconcile changes before another submission. Comparing versions in one query and writing unconditionally later would reintroduce a race."
+    },
+    "rest-conditional#1": {
+      "chunk_id": "rest-conditional#1",
+      "document_id": "rest-conditional",
+      "title": "Conditional writes with entity tags",
+      "section": "Detect a stale edit",
+      "path": "data/documents/rest-conditional.md",
+      "text": "Return a strong ETag identifying a resource version when a client reads it. The client sends that tag in If-Match when updating. Compare the tag with the current version and apply the update atomically. If another client changed the version in the meantime, the precondition fails and the server can return HTTP 412."
+    },
+    "express-errors#2": {
+      "chunk_id": "express-errors#2",
+      "document_id": "express-errors",
+      "title": "Propagating Express errors to one handler",
+      "section": "A partially written response",
+      "path": "data/documents/express-errors.md",
+      "text": "An export endpoint might have written a CSV header before its file read fails. When res.headersSent is true, delegate with next(err) so Express can finish error handling for the open connection. Sending a second status and JSON body at that point would produce an invalid response. For errors before headers go out, send a stable client message and log internal details on the server."
+    },
+    "fastapi-lifespan#2": {
+      "chunk_id": "fastapi-lifespan#2",
+      "document_id": "fastapi-lifespan",
+      "title": "Sharing resources with FastAPI lifespan",
+      "section": "Size a pool across workers",
+      "path": "data/documents/fastapi-lifespan.md",
+      "text": "Each server worker runs its own lifespan. Four workers that each open a pool of ten connections may collectively use forty connections. Compare that total with the database limit and reserve room for migrations and maintenance. In a test that exercises startup, enter TestClient as a context manager so startup and shutdown surround the request."
+    }
+  }
+}

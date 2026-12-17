@@ -1,0 +1,236 @@
+[
+  {
+    "id": "fastapi-async",
+    "title": "Choosing a FastAPI handler for blocking I/O",
+    "topic": "Python and FastAPI",
+    "file": "fastapi-async.md",
+    "references": [
+      "https://fastapi.tiangolo.com/async/"
+    ]
+  },
+  {
+    "id": "fastapi-validation",
+    "title": "Validating a request at the API boundary",
+    "topic": "Python and FastAPI",
+    "file": "fastapi-validation.md",
+    "references": [
+      "https://fastapi.tiangolo.com/tutorial/body-fields/"
+    ]
+  },
+  {
+    "id": "fastapi-lifespan",
+    "title": "Sharing resources with FastAPI lifespan",
+    "topic": "Python and FastAPI",
+    "file": "fastapi-lifespan.md",
+    "references": [
+      "https://fastapi.tiangolo.com/advanced/events/"
+    ]
+  },
+  {
+    "id": "express-middleware",
+    "title": "Ordering an Express middleware stack",
+    "topic": "Node.js and Express",
+    "file": "express-middleware.md",
+    "references": [
+      "https://expressjs.com/en/guide/using-middleware.html"
+    ]
+  },
+  {
+    "id": "express-errors",
+    "title": "Propagating Express errors to one handler",
+    "topic": "Node.js and Express",
+    "file": "express-errors.md",
+    "references": [
+      "https://expressjs.com/en/guide/error-handling.html"
+    ]
+  },
+  {
+    "id": "node-streams",
+    "title": "Backpressure in a Node.js stream",
+    "topic": "Node.js and Express",
+    "file": "node-streams.md",
+    "references": [
+      "https://nodejs.org/api/stream.html"
+    ]
+  },
+  {
+    "id": "sql-outer-joins",
+    "title": "Keeping unmatched rows in a report",
+    "topic": "PostgreSQL and SQL",
+    "file": "sql-outer-joins.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    ]
+  },
+  {
+    "id": "sql-upsert",
+    "title": "Resolving insert conflicts in PostgreSQL",
+    "topic": "PostgreSQL and SQL",
+    "file": "sql-upsert.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/sql-insert.html"
+    ]
+  },
+  {
+    "id": "sql-windows",
+    "title": "Ranking records within each group",
+    "topic": "PostgreSQL and SQL",
+    "file": "sql-windows.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/tutorial-window.html"
+    ]
+  },
+  {
+    "id": "index-composite",
+    "title": "Ordering columns in a composite B-tree",
+    "topic": "Database indexing and transactions",
+    "file": "index-composite.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/indexes-multicolumn.html"
+    ]
+  },
+  {
+    "id": "index-plans",
+    "title": "Reading row estimates in a query plan",
+    "topic": "Database indexing and transactions",
+    "file": "index-plans.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/using-explain.html"
+    ]
+  },
+  {
+    "id": "tx-isolation",
+    "title": "Snapshots and retries in PostgreSQL",
+    "topic": "Database indexing and transactions",
+    "file": "tx-isolation.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ]
+  },
+  {
+    "id": "tx-row-locks",
+    "title": "Reserving inventory with row locks",
+    "topic": "Database indexing and transactions",
+    "file": "tx-row-locks.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/explicit-locking.html"
+    ]
+  },
+  {
+    "id": "redis-cache-aside",
+    "title": "Reading a catalog through a cache",
+    "topic": "Redis and caching",
+    "file": "redis-cache-aside.md",
+    "references": [
+      "https://redis.io/docs/latest/develop/use-cases/cache-aside/"
+    ]
+  },
+  {
+    "id": "redis-expiration",
+    "title": "Expiry and memory eviction in Redis",
+    "topic": "Redis and caching",
+    "file": "redis-expiration.md",
+    "references": [
+      "https://redis.io/docs/latest/develop/reference/eviction/"
+    ]
+  },
+  {
+    "id": "redis-stampede",
+    "title": "Coalescing cache refreshes",
+    "topic": "Redis and caching",
+    "file": "redis-stampede.md",
+    "references": [
+      "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/"
+    ]
+  },
+  {
+    "id": "rest-idempotency",
+    "title": "Handling retries for a creation request",
+    "topic": "REST API design",
+    "file": "rest-idempotency.md",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+    ]
+  },
+  {
+    "id": "rest-cursors",
+    "title": "Paging through a changing collection",
+    "topic": "REST API design",
+    "file": "rest-cursors.md",
+    "references": [
+      "https://www.postgresql.org/docs/current/queries-limit.html"
+    ]
+  },
+  {
+    "id": "rest-conditional",
+    "title": "Conditional writes with entity tags",
+    "topic": "REST API design",
+    "file": "rest-conditional.md",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+    ]
+  },
+  {
+    "id": "rest-status",
+    "title": "Reporting asynchronous work to a client",
+    "topic": "REST API design",
+    "file": "rest-status.md",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3"
+    ]
+  },
+  {
+    "id": "jwt-validation",
+    "title": "Checking a JWT at a resource server",
+    "topic": "Authentication and JWT",
+    "file": "jwt-validation.md",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8725.html"
+    ]
+  },
+  {
+    "id": "auth-bearer",
+    "title": "Transporting bearer access tokens",
+    "topic": "Authentication and JWT",
+    "file": "auth-bearer.md",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6750.html"
+    ]
+  },
+  {
+    "id": "auth-passwords",
+    "title": "Storing password verifiers",
+    "topic": "Authentication and JWT",
+    "file": "auth-passwords.md",
+    "references": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "docker-build",
+    "title": "Separating build tools from a runtime image",
+    "topic": "Docker and backend architecture",
+    "file": "docker-build.md",
+    "references": [
+      "https://docs.docker.com/build/building/multi-stage/"
+    ]
+  },
+  {
+    "id": "docker-network",
+    "title": "Connecting containers with Compose service names",
+    "topic": "Docker and backend architecture",
+    "file": "docker-network.md",
+    "references": [
+      "https://docs.docker.com/compose/how-tos/networking/"
+    ]
+  },
+  {
+    "id": "docker-volumes",
+    "title": "Managing database data outside a container",
+    "topic": "Docker and backend architecture",
+    "file": "docker-volumes.md",
+    "references": [
+      "https://docs.docker.com/engine/storage/volumes/"
+    ]
+  }
+]

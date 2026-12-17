@@ -1,0 +1,43 @@
+# Local configuration and private keys
+.env
+.env.*
+*.env
+.envrc
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+!.env.example
+
+# Python environments, caches, and coverage
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Downloaded models and machine-specific files
+.model-cache/
+.cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

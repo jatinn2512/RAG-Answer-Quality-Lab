@@ -1,0 +1,1837 @@
+{
+  "created_utc": "2026-12-15T10:57:22.495933+00:00",
+  "settings": {
+    "gemini_model": "gemini-3.5-flash-lite",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_words": 100,
+    "chunk_overlap": 16,
+    "top_k": 4,
+    "min_similarity": 0.3,
+    "with_judge": true
+  },
+  "summary": {
+    "questions": 37,
+    "hits": 34,
+    "eligible_questions": 34,
+    "retrieval_hit_rate": 1.0,
+    "supported_claims": 0,
+    "judged_claims": 0,
+    "faithfulness": null,
+    "judge_status_counts": {
+      "missing_key": 37
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Our warehouse client is synchronous and sometimes stalls. How should its FastAPI endpoint be declared?",
+      "expected_document_ids": [
+        "fastapi-async"
+      ],
+      "expected_answer": "An ordinary def path operation can run the blocking SDK in FastAPI's worker thread pool.",
+      "retrieved": [
+        {
+          "chunk_id": "fastapi-async#2",
+          "document_id": "fastapi-async",
+          "score": 0.5461753606796265
+        },
+        {
+          "chunk_id": "fastapi-async#1",
+          "document_id": "fastapi-async",
+          "score": 0.4941864013671875
+        },
+        {
+          "chunk_id": "fastapi-lifespan#1",
+          "document_id": "fastapi-lifespan",
+          "score": 0.4546314477920532
+        },
+        {
+          "chunk_id": "fastapi-validation#1",
+          "document_id": "fastapi-validation",
+          "score": 0.45253199338912964
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q02",
+      "question": "What response does the stock adjustment endpoint give for a quantity of zero?",
+      "expected_document_ids": [
+        "fastapi-validation"
+      ],
+      "expected_answer": "A gt=0 field rejects the input before the handler writes, with HTTP 422 under default FastAPI validation.",
+      "retrieved": [
+        {
+          "chunk_id": "fastapi-validation#1",
+          "document_id": "fastapi-validation",
+          "score": 0.3572046458721161
+        },
+        {
+          "chunk_id": "tx-row-locks#1",
+          "document_id": "tx-row-locks",
+          "score": 0.22107748687267303
+        },
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.2117098867893219
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.19465821981430054
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q03",
+      "question": "Why did moving to four API workers increase database connection usage?",
+      "expected_document_ids": [
+        "fastapi-lifespan"
+      ],
+      "expected_answer": "Each worker creates its own pool during lifespan. Four pools of ten may use forty connections.",
+      "retrieved": [
+        {
+          "chunk_id": "fastapi-lifespan#2",
+          "document_id": "fastapi-lifespan",
+          "score": 0.5165530443191528
+        },
+        {
+          "chunk_id": "fastapi-async#2",
+          "document_id": "fastapi-async",
+          "score": 0.3152158856391907
+        },
+        {
+          "chunk_id": "docker-network#2",
+          "document_id": "docker-network",
+          "score": 0.29349106550216675
+        },
+        {
+          "chunk_id": "docker-network#1",
+          "document_id": "docker-network",
+          "score": 0.26250535249710083
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q04",
+      "question": "Where should the JSON parser and missing-route handler go in an Express application?",
+      "expected_document_ids": [
+        "express-middleware"
+      ],
+      "expected_answer": "Register the parser before routes that use req.body and the missing-route handler after routers.",
+      "retrieved": [
+        {
+          "chunk_id": "express-middleware#1",
+          "document_id": "express-middleware",
+          "score": 0.562407374382019
+        },
+        {
+          "chunk_id": "express-middleware#2",
+          "document_id": "express-middleware",
+          "score": 0.5429720878601074
+        },
+        {
+          "chunk_id": "express-errors#1",
+          "document_id": "express-errors",
+          "score": 0.506950855255127
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.4808315634727478
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q05",
+      "question": "The CSV endpoint failed after sending the header. How should our Express error handler respond?",
+      "expected_document_ids": [
+        "express-errors"
+      ],
+      "expected_answer": "When res.headersSent is true, delegate with next(err). A second status and body cannot safely be sent.",
+      "retrieved": [
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.8052061796188354
+        },
+        {
+          "chunk_id": "express-errors#1",
+          "document_id": "express-errors",
+          "score": 0.512330174446106
+        },
+        {
+          "chunk_id": "express-middleware#2",
+          "document_id": "express-middleware",
+          "score": 0.4391610622406006
+        },
+        {
+          "chunk_id": "node-streams#2",
+          "document_id": "node-streams",
+          "score": 0.42059326171875
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q06",
+      "question": "My Node writer returned false. Should I send the last chunk again when it drains?",
+      "expected_document_ids": [
+        "node-streams"
+      ],
+      "expected_answer": "The write already accepted the chunk. Pause until drain, then continue with the next chunk.",
+      "retrieved": [
+        {
+          "chunk_id": "node-streams#1",
+          "document_id": "node-streams",
+          "score": 0.691534161567688
+        },
+        {
+          "chunk_id": "node-streams#2",
+          "document_id": "node-streams",
+          "score": 0.5374714136123657
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.3974631130695343
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.3802374601364136
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q07",
+      "question": "How can I list every customer with a shipped-order count, including customers with zero shipments?",
+      "expected_document_ids": [
+        "sql-outer-joins"
+      ],
+      "expected_answer": "Use a LEFT JOIN with the shipped predicate in ON, group by customer, and count a non-null order key.",
+      "retrieved": [
+        {
+          "chunk_id": "sql-outer-joins#2",
+          "document_id": "sql-outer-joins",
+          "score": 0.6779767870903015
+        },
+        {
+          "chunk_id": "sql-outer-joins#1",
+          "document_id": "sql-outer-joins",
+          "score": 0.3722626268863678
+        },
+        {
+          "chunk_id": "tx-row-locks#2",
+          "document_id": "tx-row-locks",
+          "score": 0.19130468368530273
+        },
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.16799001395702362
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q08",
+      "question": "Two importers receive the same sensor sample. How can we keep the earliest accepted value?",
+      "expected_document_ids": [
+        "sql-upsert"
+      ],
+      "expected_answer": "Enforce uniqueness on sensor_id and sample_time and use ON CONFLICT DO NOTHING.",
+      "retrieved": [
+        {
+          "chunk_id": "sql-upsert#1",
+          "document_id": "sql-upsert",
+          "score": 0.6687266826629639
+        },
+        {
+          "chunk_id": "sql-upsert#2",
+          "document_id": "sql-upsert",
+          "score": 0.471724271774292
+        },
+        {
+          "chunk_id": "fastapi-validation#2",
+          "document_id": "fastapi-validation",
+          "score": 0.38435178995132446
+        },
+        {
+          "chunk_id": "rest-idempotency#2",
+          "document_id": "rest-idempotency",
+          "score": 0.34833747148513794
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q09",
+      "question": "How can a query pick exactly one newest sensor reading per device when timestamps tie?",
+      "expected_document_ids": [
+        "sql-windows"
+      ],
+      "expected_answer": "Partition row_number by device, order by timestamp descending then unique ID descending, and filter position one.",
+      "retrieved": [
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.6666659116744995
+        },
+        {
+          "chunk_id": "sql-upsert#1",
+          "document_id": "sql-upsert",
+          "score": 0.4574947655200958
+        },
+        {
+          "chunk_id": "index-composite#1",
+          "document_id": "index-composite",
+          "score": 0.4094400405883789
+        },
+        {
+          "chunk_id": "rest-cursors#1",
+          "document_id": "rest-cursors",
+          "score": 0.4024032950401306
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q10",
+      "question": "A query fixes a tenant and filters events by time. What column order fits a B-tree?",
+      "expected_document_ids": [
+        "index-composite"
+      ],
+      "expected_answer": "Place tenant_id before occurred_at so the range scan can run within one tenant.",
+      "retrieved": [
+        {
+          "chunk_id": "index-composite#1",
+          "document_id": "index-composite",
+          "score": 0.85610032081604
+        },
+        {
+          "chunk_id": "index-composite#2",
+          "document_id": "index-composite",
+          "score": 0.6628403663635254
+        },
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.39751332998275757
+        },
+        {
+          "chunk_id": "rest-cursors#2",
+          "document_id": "rest-cursors",
+          "score": 0.3903951048851013
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q11",
+      "question": "How can I tell whether a slow join processed far more rows than the optimizer predicted?",
+      "expected_document_ids": [
+        "index-plans"
+      ],
+      "expected_answer": "Use EXPLAIN ANALYZE and compare actual and estimated rows starting with the earliest divergence.",
+      "retrieved": [
+        {
+          "chunk_id": "index-plans#1",
+          "document_id": "index-plans",
+          "score": 0.5511899590492249
+        },
+        {
+          "chunk_id": "index-plans#2",
+          "document_id": "index-plans",
+          "score": 0.3809277415275574
+        },
+        {
+          "chunk_id": "sql-outer-joins#1",
+          "document_id": "sql-outer-joins",
+          "score": 0.3162410855293274
+        },
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.295135498046875
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q12",
+      "question": "A report saw two committed balances inside a single PostgreSQL transaction. How can we give its reads one snapshot?",
+      "expected_document_ids": [
+        "tx-isolation"
+      ],
+      "expected_answer": "Read Committed uses a new statement snapshot. Repeatable Read gives a consistent transaction snapshot.",
+      "retrieved": [
+        {
+          "chunk_id": "tx-isolation#1",
+          "document_id": "tx-isolation",
+          "score": 0.7341017723083496
+        },
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.4619302749633789
+        },
+        {
+          "chunk_id": "tx-row-locks#2",
+          "document_id": "tx-row-locks",
+          "score": 0.389529287815094
+        },
+        {
+          "chunk_id": "sql-upsert#1",
+          "document_id": "sql-upsert",
+          "score": 0.36066898703575134
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q13",
+      "question": "How can opposite inventory transfers avoid deadlocking on the two bin rows?",
+      "expected_document_ids": [
+        "tx-row-locks"
+      ],
+      "expected_answer": "Acquire both row locks in the same ordering, such as ascending bin ID, across every transfer path.",
+      "retrieved": [
+        {
+          "chunk_id": "tx-row-locks#2",
+          "document_id": "tx-row-locks",
+          "score": 0.8098479509353638
+        },
+        {
+          "chunk_id": "tx-row-locks#1",
+          "document_id": "tx-row-locks",
+          "score": 0.6328319311141968
+        },
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.4205305576324463
+        },
+        {
+          "chunk_id": "rest-idempotency#1",
+          "document_id": "rest-idempotency",
+          "score": 0.32589447498321533
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q14",
+      "question": "In a catalog update, when should I invalidate the Redis entry and what race remains?",
+      "expected_document_ids": [
+        "redis-cache-aside"
+      ],
+      "expected_answer": "Delete after committing the database write. An in-flight reader may still refill stale data, whose lifetime a TTL bounds.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.5858254432678223
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.5098402500152588
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.466004878282547
+        },
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.3971558213233948
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q15",
+      "question": "Why did a cached thumbnail disappear long before its one-hour TTL elapsed?",
+      "expected_document_ids": [
+        "redis-expiration"
+      ],
+      "expected_answer": "A memory eviction can remove the key early. Inspect evicted_keys and maxmemory policy.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.49047592282295227
+        },
+        {
+          "chunk_id": "redis-stampede#1",
+          "document_id": "redis-stampede",
+          "score": 0.45600205659866333
+        },
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.44343850016593933
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.3967016041278839
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q16",
+      "question": "One popular cached item expires and a thousand readers hit the database. How can I reduce the burst?",
+      "expected_document_ids": [
+        "redis-stampede"
+      ],
+      "expected_answer": "Coalesce refreshes per key. TTL jitter spreads expiry across keys but cannot coordinate callers refreshing the same key.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.45890629291534424
+        },
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.4231150150299072
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.40228450298309326
+        },
+        {
+          "chunk_id": "redis-stampede#1",
+          "document_id": "redis-stampede",
+          "score": 0.39691516757011414
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q17",
+      "question": "What should a shipment client reuse when a POST times out after the shipment might already exist?",
+      "expected_document_ids": [
+        "rest-idempotency"
+      ],
+      "expected_answer": "Reuse the logical operation's idempotency key. The service can return the previously recorded result for the same payload.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-idempotency#1",
+          "document_id": "rest-idempotency",
+          "score": 0.6518173217773438
+        },
+        {
+          "chunk_id": "rest-idempotency#2",
+          "document_id": "rest-idempotency",
+          "score": 0.5181594491004944
+        },
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.3999844491481781
+        },
+        {
+          "chunk_id": "fastapi-validation#2",
+          "document_id": "fastapi-validation",
+          "score": 0.3534073233604431
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q18",
+      "question": "Why does a newest-first cursor need an ID as well as a creation time?",
+      "expected_document_ids": [
+        "rest-cursors"
+      ],
+      "expected_answer": "The ID breaks timestamp ties. The cursor stores both values and the next query seeks using that same ordering.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-cursors#1",
+          "document_id": "rest-cursors",
+          "score": 0.4472338557243347
+        },
+        {
+          "chunk_id": "rest-cursors#2",
+          "document_id": "rest-cursors",
+          "score": 0.40113550424575806
+        },
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.32419073581695557
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.2868865728378296
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q19",
+      "question": "What HTTP precondition prevents a second editor from overwriting a newer description?",
+      "expected_document_ids": [
+        "rest-conditional"
+      ],
+      "expected_answer": "Send the strong ETag in If-Match. Atomically check the version and use HTTP 412 on a stale edit.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-conditional#2",
+          "document_id": "rest-conditional",
+          "score": 0.5366054177284241
+        },
+        {
+          "chunk_id": "rest-conditional#1",
+          "document_id": "rest-conditional",
+          "score": 0.5104196071624756
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.2923929691314697
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "score": 0.2775384187698364
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q20",
+      "question": "Does HTTP 202 mean my export succeeded, and where can I find out what happened?",
+      "expected_document_ids": [
+        "rest-status"
+      ],
+      "expected_answer": "It means accepted for processing. Poll the supplied status resource for the outcome and result link.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-status#1",
+          "document_id": "rest-status",
+          "score": 0.48927488923072815
+        },
+        {
+          "chunk_id": "rest-status#2",
+          "document_id": "rest-status",
+          "score": 0.3947959840297699
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.39176511764526367
+        },
+        {
+          "chunk_id": "node-streams#2",
+          "document_id": "node-streams",
+          "score": 0.2959900498390198
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q21",
+      "question": "A catalog token has a good signature. Why would billing reject it?",
+      "expected_document_ids": [
+        "jwt-validation"
+      ],
+      "expected_answer": "The audience must match billing. A valid signature alone does not establish the intended recipient.",
+      "retrieved": [
+        {
+          "chunk_id": "jwt-validation#2",
+          "document_id": "jwt-validation",
+          "score": 0.5916233062744141
+        },
+        {
+          "chunk_id": "jwt-validation#1",
+          "document_id": "jwt-validation",
+          "score": 0.34825074672698975
+        },
+        {
+          "chunk_id": "auth-bearer#2",
+          "document_id": "auth-bearer",
+          "score": 0.28600338101387024
+        },
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.274629145860672
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q22",
+      "question": "An access token is valid but lacks the orders scope. Which response distinguishes this from an expired token?",
+      "expected_document_ids": [
+        "auth-bearer"
+      ],
+      "expected_answer": "Use 403 with insufficient_scope for the valid limited token and 401 with a Bearer invalid_token challenge for expiration.",
+      "retrieved": [
+        {
+          "chunk_id": "auth-bearer#2",
+          "document_id": "auth-bearer",
+          "score": 0.7290157079696655
+        },
+        {
+          "chunk_id": "jwt-validation#2",
+          "document_id": "jwt-validation",
+          "score": 0.47680920362472534
+        },
+        {
+          "chunk_id": "auth-bearer#1",
+          "document_id": "auth-bearer",
+          "score": 0.3803597390651703
+        },
+        {
+          "chunk_id": "fastapi-validation#2",
+          "document_id": "fastapi-validation",
+          "score": 0.3591929078102112
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q23",
+      "question": "When can a login service upgrade an old password hash without asking for a reset?",
+      "expected_document_ids": [
+        "auth-passwords"
+      ],
+      "expected_answer": "After successful verification, rehash the submitted password with the current cost and store the updated verifier.",
+      "retrieved": [
+        {
+          "chunk_id": "auth-passwords#2",
+          "document_id": "auth-passwords",
+          "score": 0.5364013910293579
+        },
+        {
+          "chunk_id": "auth-passwords#1",
+          "document_id": "auth-passwords",
+          "score": 0.3232438564300537
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.30315297842025757
+        },
+        {
+          "chunk_id": "rest-conditional#1",
+          "document_id": "rest-conditional",
+          "score": 0.25327396392822266
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q24",
+      "question": "Our compiled service exists in the final image but fails to start. What can be missing after a multi-stage copy?",
+      "expected_document_ids": [
+        "docker-build"
+      ],
+      "expected_answer": "A dynamically linked binary needs a compatible loader and runtime libraries. Check startup in the final image.",
+      "retrieved": [
+        {
+          "chunk_id": "docker-build#2",
+          "document_id": "docker-build",
+          "score": 0.5659239292144775
+        },
+        {
+          "chunk_id": "docker-build#1",
+          "document_id": "docker-build",
+          "score": 0.44802218675613403
+        },
+        {
+          "chunk_id": "docker-volumes#1",
+          "document_id": "docker-volumes",
+          "score": 0.22507533431053162
+        },
+        {
+          "chunk_id": "docker-network#1",
+          "document_id": "docker-network",
+          "score": 0.21240398287773132
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q25",
+      "question": "Compose publishes Postgres as 15432:5432. Which address should the web container and a host SQL client use?",
+      "expected_document_ids": [
+        "docker-network"
+      ],
+      "expected_answer": "The sibling connects to db:5432 on the shared network. The host uses localhost:15432.",
+      "retrieved": [
+        {
+          "chunk_id": "docker-network#2",
+          "document_id": "docker-network",
+          "score": 0.7455374002456665
+        },
+        {
+          "chunk_id": "docker-network#1",
+          "document_id": "docker-network",
+          "score": 0.7269259095191956
+        },
+        {
+          "chunk_id": "docker-volumes#1",
+          "document_id": "docker-volumes",
+          "score": 0.2122282087802887
+        },
+        {
+          "chunk_id": "express-middleware#1",
+          "document_id": "express-middleware",
+          "score": 0.18637031316757202
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q26",
+      "question": "Will a named Docker volume recover an accidentally dropped database table?",
+      "expected_document_ids": [
+        "docker-volumes"
+      ],
+      "expected_answer": "A volume preserves files across container replacements. For a dropped table use a database-consistent backup and tested restore.",
+      "retrieved": [
+        {
+          "chunk_id": "docker-volumes#2",
+          "document_id": "docker-volumes",
+          "score": 0.6299980878829956
+        },
+        {
+          "chunk_id": "docker-volumes#1",
+          "document_id": "docker-volumes",
+          "score": 0.45767855644226074
+        },
+        {
+          "chunk_id": "docker-network#2",
+          "document_id": "docker-network",
+          "score": 0.3875657916069031
+        },
+        {
+          "chunk_id": "docker-network#1",
+          "document_id": "docker-network",
+          "score": 0.28059014678001404
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q27",
+      "question": "PostgreSQL returned SQLSTATE 40001 during checkout. Which part of the work must be repeated?",
+      "expected_document_ids": [
+        "tx-isolation"
+      ],
+      "expected_answer": "Restart the entire transaction, including the reads on which later decisions depend.",
+      "retrieved": [
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.4603124260902405
+        },
+        {
+          "chunk_id": "tx-isolation#1",
+          "document_id": "tx-isolation",
+          "score": 0.4456002116203308
+        },
+        {
+          "chunk_id": "redis-stampede#1",
+          "document_id": "redis-stampede",
+          "score": 0.3040156364440918
+        },
+        {
+          "chunk_id": "tx-row-locks#1",
+          "document_id": "tx-row-locks",
+          "score": 0.30220043659210205
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q28",
+      "question": "Statistics look wrong after a bulk import. What maintenance operation should I try?",
+      "expected_document_ids": [
+        "index-plans"
+      ],
+      "expected_answer": "Run ANALYZE to refresh column statistics and check the plan again with representative filters.",
+      "retrieved": [
+        {
+          "chunk_id": "index-plans#2",
+          "document_id": "index-plans",
+          "score": 0.36542442440986633
+        },
+        {
+          "chunk_id": "sql-upsert#1",
+          "document_id": "sql-upsert",
+          "score": 0.3257211148738861
+        },
+        {
+          "chunk_id": "sql-outer-joins#2",
+          "document_id": "sql-outer-joins",
+          "score": 0.3016365170478821
+        },
+        {
+          "chunk_id": "rest-status#1",
+          "document_id": "rest-status",
+          "score": 0.25405997037887573
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q29",
+      "question": "Why must a worker compare its token before releasing a Redis refresh lease?",
+      "expected_document_ids": [
+        "redis-stampede"
+      ],
+      "expected_answer": "Its lease may have expired and another worker may own the key. Atomically compare the owner token and delete.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-stampede#2",
+          "document_id": "redis-stampede",
+          "score": 0.5571320056915283
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.5067076683044434
+        },
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.43320149183273315
+        },
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.3810705542564392
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q30",
+      "question": "How do rejected async handlers in Express 5 reach the central error middleware?",
+      "expected_document_ids": [
+        "express-errors"
+      ],
+      "expected_answer": "Express 5 forwards a rejection from a returned promise into error handling. Register the four-parameter handler after routes.",
+      "retrieved": [
+        {
+          "chunk_id": "express-errors#1",
+          "document_id": "express-errors",
+          "score": 0.7423036098480225
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "score": 0.6183313131332397
+        },
+        {
+          "chunk_id": "express-middleware#2",
+          "document_id": "express-middleware",
+          "score": 0.5820890069007874
+        },
+        {
+          "chunk_id": "express-middleware#1",
+          "document_id": "express-middleware",
+          "score": 0.5317708253860474
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q31",
+      "question": "Why keep an access token out of a query string if the connection already uses TLS?",
+      "expected_document_ids": [
+        "auth-bearer"
+      ],
+      "expected_answer": "URLs may be recorded in logs or browser history or shared. Send the bearer token in the Authorization header.",
+      "retrieved": [
+        {
+          "chunk_id": "auth-bearer#1",
+          "document_id": "auth-bearer",
+          "score": 0.5076179504394531
+        },
+        {
+          "chunk_id": "auth-bearer#2",
+          "document_id": "auth-bearer",
+          "score": 0.34219682216644287
+        },
+        {
+          "chunk_id": "jwt-validation#2",
+          "document_id": "jwt-validation",
+          "score": 0.2920990288257599
+        },
+        {
+          "chunk_id": "redis-stampede#1",
+          "document_id": "redis-stampede",
+          "score": 0.28212928771972656
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q32",
+      "question": "What database mechanism can arbitrate simultaneous submissions for the same logical identity?",
+      "expected_document_ids": [
+        "rest-idempotency",
+        "sql-upsert"
+      ],
+      "expected_answer": "A unique constraint on the identity or scoped idempotency key arbitrates concurrent inserts.",
+      "retrieved": [
+        {
+          "chunk_id": "rest-idempotency#2",
+          "document_id": "rest-idempotency",
+          "score": 0.4426146447658539
+        },
+        {
+          "chunk_id": "sql-upsert#1",
+          "document_id": "sql-upsert",
+          "score": 0.4153980016708374
+        },
+        {
+          "chunk_id": "rest-idempotency#1",
+          "document_id": "rest-idempotency",
+          "score": 0.39259448647499084
+        },
+        {
+          "chunk_id": "tx-isolation#1",
+          "document_id": "tx-isolation",
+          "score": 0.36813777685165405
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q33",
+      "question": "Why did count(*) report one order for a customer with no matching orders?",
+      "expected_document_ids": [
+        "sql-outer-joins"
+      ],
+      "expected_answer": "The LEFT JOIN keeps a null-extended customer row. Count a non-null right-side order ID to get zero.",
+      "retrieved": [
+        {
+          "chunk_id": "sql-outer-joins#2",
+          "document_id": "sql-outer-joins",
+          "score": 0.6434464454650879
+        },
+        {
+          "chunk_id": "sql-outer-joins#1",
+          "document_id": "sql-outer-joins",
+          "score": 0.42520225048065186
+        },
+        {
+          "chunk_id": "sql-windows#2",
+          "document_id": "sql-windows",
+          "score": 0.23800742626190186
+        },
+        {
+          "chunk_id": "index-composite#1",
+          "document_id": "index-composite",
+          "score": 0.23751647770404816
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q34",
+      "question": "Why might an application need to resolve its database service name again after a container replacement?",
+      "expected_document_ids": [
+        "docker-network"
+      ],
+      "expected_answer": "Internal IPs may change while the service name remains stable. Reconnect using the service name.",
+      "retrieved": [
+        {
+          "chunk_id": "docker-network#2",
+          "document_id": "docker-network",
+          "score": 0.6170825958251953
+        },
+        {
+          "chunk_id": "docker-network#1",
+          "document_id": "docker-network",
+          "score": 0.5685733556747437
+        },
+        {
+          "chunk_id": "docker-volumes#2",
+          "document_id": "docker-volumes",
+          "score": 0.509652316570282
+        },
+        {
+          "chunk_id": "docker-volumes#1",
+          "document_id": "docker-volumes",
+          "score": 0.45970407128334045
+        }
+      ],
+      "hit": true,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q35",
+      "question": "How long should I bake a loaf of sourdough?",
+      "expected_document_ids": [],
+      "expected_answer": "Abstain. The corpus contains no bread-baking instructions.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.1655537337064743
+        },
+        {
+          "chunk_id": "redis-stampede#2",
+          "document_id": "redis-stampede",
+          "score": 0.13401579856872559
+        },
+        {
+          "chunk_id": "rest-status#1",
+          "document_id": "rest-status",
+          "score": 0.13036835193634033
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.10170851647853851
+        }
+      ],
+      "hit": null,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q36",
+      "question": "What is the exact Redis memory limit configured in my production cluster?",
+      "expected_document_ids": [],
+      "expected_answer": "Abstain. The corpus describes eviction and limits but contains no measurements or deployment configuration for this cluster.",
+      "retrieved": [
+        {
+          "chunk_id": "redis-expiration#1",
+          "document_id": "redis-expiration",
+          "score": 0.4823615550994873
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.4809185862541199
+        },
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "score": 0.32579922676086426
+        },
+        {
+          "chunk_id": "fastapi-lifespan#2",
+          "document_id": "fastapi-lifespan",
+          "score": 0.3204364478588104
+        }
+      ],
+      "hit": null,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    },
+    {
+      "id": "q37",
+      "question": "What is the recommended PostgreSQL replication slot retention for our disaster recovery site?",
+      "expected_document_ids": [],
+      "expected_answer": "Abstain. No document specifies this site's replication policy or a slot retention value.",
+      "retrieved": [
+        {
+          "chunk_id": "tx-isolation#2",
+          "document_id": "tx-isolation",
+          "score": 0.3998500108718872
+        },
+        {
+          "chunk_id": "tx-row-locks#2",
+          "document_id": "tx-row-locks",
+          "score": 0.3683272898197174
+        },
+        {
+          "chunk_id": "rest-idempotency#2",
+          "document_id": "rest-idempotency",
+          "score": 0.35294318199157715
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "score": 0.3266961872577667
+        }
+      ],
+      "hit": null,
+      "answer_status": "missing_key",
+      "answer": null,
+      "claims": [],
+      "judge_status": "missing_key",
+      "verdicts": [],
+      "faithfulness": null,
+      "error": "Set GEMINI_API_KEY to run generation and judging."
+    }
+  ],
+  "context": {
+    "fastapi-async#2": {
+      "chunk_id": "fastapi-async#2",
+      "document_id": "fastapi-async",
+      "title": "Choosing a FastAPI handler for blocking I/O",
+      "section": "A route with a synchronous dependency",
+      "path": "data/documents/fastapi-async.md",
+      "text": "Suppose a warehouse SDK exposes only lookup_bin(code) and may wait on a remote server. A straightforward route can use ordinary def and call the SDK there. FastAPI dispatches synchronous path operations to a worker thread. Bound concurrent calls if the SDK or the upstream service has a small connection limit. A large CPU-bound calculation has a different bottleneck and can be moved to a separate worker process."
+    },
+    "fastapi-async#1": {
+      "chunk_id": "fastapi-async#1",
+      "document_id": "fastapi-async",
+      "title": "Choosing a FastAPI handler for blocking I/O",
+      "section": "Keep the event loop available",
+      "path": "data/documents/fastapi-async.md",
+      "text": "An async route runs on the event loop. When it awaits a network operation from an asynchronous client, other requests can make progress. Calling a synchronous client directly inside that route occupies the loop until the call returns. Adding the async keyword to the route does not change the client's behavior."
+    },
+    "fastapi-lifespan#1": {
+      "chunk_id": "fastapi-lifespan#1",
+      "document_id": "fastapi-lifespan",
+      "title": "Sharing resources with FastAPI lifespan",
+      "section": "Open and close once per process",
+      "path": "data/documents/fastapi-lifespan.md",
+      "text": "Use an async context manager as the application's lifespan handler. Create a connection pool before yield and close it in a finally block after yield. Routes can access the initialized pool through application state or a dependency. This arrangement reuses connections across requests and gives shutdown a defined cleanup step."
+    },
+    "fastapi-validation#1": {
+      "chunk_id": "fastapi-validation#1",
+      "document_id": "fastapi-validation",
+      "title": "Validating a request at the API boundary",
+      "section": "Express input constraints",
+      "path": "data/documents/fastapi-validation.md",
+      "text": "Use a Pydantic model for the request body so FastAPI can parse fields before the handler runs. For a stock adjustment, declare quantity: int = Field(gt=0). A request containing zero then fails validation before it can update inventory. Under FastAPI's default handling the client receives HTTP 422 and details that identify the failing input."
+    },
+    "tx-row-locks#1": {
+      "chunk_id": "tx-row-locks#1",
+      "document_id": "tx-row-locks",
+      "title": "Reserving inventory with row locks",
+      "section": "Protect the read and update",
+      "path": "data/documents/tx-row-locks.md",
+      "text": "A reservation transaction can read the stock row with SELECT FOR UPDATE, check the remaining count, then decrement it and commit. Another writer of the same row must wait for the lock. Keep the transaction short because performing a slow network call while holding the lock delays other reservations."
+    },
+    "tx-isolation#2": {
+      "chunk_id": "tx-isolation#2",
+      "document_id": "tx-isolation",
+      "title": "Snapshots and retries in PostgreSQL",
+      "section": "Retry a rejected transaction",
+      "path": "data/documents/tx-isolation.md",
+      "text": "At Serializable isolation, PostgreSQL may reject a transaction whose dependencies would prevent a serial ordering. On SQLSTATE 40001 restart the whole transaction, including reads that informed its decisions. Retrying only the last write can reuse a decision made from an obsolete snapshot. Keep external side effects out of the retry loop or give them a separate idempotent delivery mechanism."
+    },
+    "express-errors#2": {
+      "chunk_id": "express-errors#2",
+      "document_id": "express-errors",
+      "title": "Propagating Express errors to one handler",
+      "section": "A partially written response",
+      "path": "data/documents/express-errors.md",
+      "text": "An export endpoint might have written a CSV header before its file read fails. When res.headersSent is true, delegate with next(err) so Express can finish error handling for the open connection. Sending a second status and JSON body at that point would produce an invalid response. For errors before headers go out, send a stable client message and log internal details on the server."
+    },
+    "fastapi-lifespan#2": {
+      "chunk_id": "fastapi-lifespan#2",
+      "document_id": "fastapi-lifespan",
+      "title": "Sharing resources with FastAPI lifespan",
+      "section": "Size a pool across workers",
+      "path": "data/documents/fastapi-lifespan.md",
+      "text": "Each server worker runs its own lifespan. Four workers that each open a pool of ten connections may collectively use forty connections. Compare that total with the database limit and reserve room for migrations and maintenance. In a test that exercises startup, enter TestClient as a context manager so startup and shutdown surround the request."
+    },
+    "docker-network#2": {
+      "chunk_id": "docker-network#2",
+      "document_id": "docker-network",
+      "title": "Connecting containers with Compose service names",
+      "section": "Separate published and container ports",
+      "path": "data/documents/docker-network.md",
+      "text": "With a mapping of 15432:5432, a host-side SQL client can use localhost:15432. A sibling on the Compose network still uses db:5432. Service names survive container replacement while internal IP addresses may change. Reconnect and resolve the name again after an interrupted connection. Name resolution also does not imply the database is ready to accept queries."
+    },
+    "docker-network#1": {
+      "chunk_id": "docker-network#1",
+      "document_id": "docker-network",
+      "title": "Connecting containers with Compose service names",
+      "section": "Use the internal endpoint",
+      "path": "data/documents/docker-network.md",
+      "text": "Services on a common Compose network can resolve one another by service name. In the web container, localhost refers to that web container itself. If the database service is named db and listens on its container port 5432, the application should connect to db:5432. Publishing a port is needed for access from outside that network."
+    },
+    "express-middleware#1": {
+      "chunk_id": "express-middleware#1",
+      "document_id": "express-middleware",
+      "title": "Ordering an Express middleware stack",
+      "section": "Registration order controls dispatch",
+      "path": "data/documents/express-middleware.md",
+      "text": "Express visits matching middleware in registration order. A handler can end the response or call next to continue. If it does neither, the request can remain open. Mount the JSON body parser before routes that read req.body. A route that already sent its response should return so later code cannot accidentally send a second one."
+    },
+    "express-middleware#2": {
+      "chunk_id": "express-middleware#2",
+      "document_id": "express-middleware",
+      "title": "Ordering an Express middleware stack",
+      "section": "Attach an identifier early",
+      "path": "data/documents/express-middleware.md",
+      "text": "Register a request ID middleware near the start of the stack, add the ID to the response headers, then call next. A route and a downstream error logger can now refer to the same request. Put a final missing-route handler after the routers. Putting it first would consume requests that a router could have handled."
+    },
+    "express-errors#1": {
+      "chunk_id": "express-errors#1",
+      "document_id": "express-errors",
+      "title": "Propagating Express errors to one handler",
+      "section": "Route failures",
+      "path": "data/documents/express-errors.md",
+      "text": "In Express 5 a rejected promise returned by a route handler enters the error middleware chain. For a callback-style operation, pass its error to next explicitly. Keep the error handler after the routes and declare all four parameters: err, req, res, next. Express uses this signature to distinguish error middleware."
+    },
+    "node-streams#2": {
+      "chunk_id": "node-streams#2",
+      "document_id": "node-streams",
+      "title": "Backpressure in a Node.js stream",
+      "section": "Pipe a large export",
+      "path": "data/documents/node-streams.md",
+      "text": "For a generated CSV, connect the readable, any transform, and the response destination with pipeline. Pipeline propagates backpressure across the chain and reports errors through its callback or promise. Decide how to handle a disconnected client because a failed pipeline may destroy the response stream. Measure memory with a deliberately slow destination when testing a large export."
+    },
+    "node-streams#1": {
+      "chunk_id": "node-streams#1",
+      "document_id": "node-streams",
+      "title": "Backpressure in a Node.js stream",
+      "section": "Respect the writable buffer",
+      "path": "data/documents/node-streams.md",
+      "text": "A writable stream returning false from write means its buffer reached the high-water mark. The chunk has already been accepted. Pause production and wait for drain before writing more. Rewriting that chunk on drain duplicates data. Continuing to enqueue chunks can exhaust memory when a client or disk is slow."
+    },
+    "redis-cache-aside#2": {
+      "chunk_id": "redis-cache-aside#2",
+      "document_id": "redis-cache-aside",
+      "title": "Reading a catalog through a cache",
+      "section": "Invalidate after a write",
+      "path": "data/documents/redis-cache-aside.md",
+      "text": "Commit the catalog update before deleting the cached product key. Deleting first lets a reader refill the cache from the old committed record while the writer is still working. Even deletion after commit leaves a race with an already-running reader. A bounded lifetime limits how long a late stale refill can survive."
+    },
+    "sql-outer-joins#2": {
+      "chunk_id": "sql-outer-joins#2",
+      "document_id": "sql-outer-joins",
+      "title": "Keeping unmatched rows in a report",
+      "section": "Count shipped orders per customer",
+      "path": "data/documents/sql-outer-joins.md",
+      "text": "Join customers c to orders o with ON o.customer_id = c.id AND o.state = 'shipped'. Group by c.id and use count(o.id) for the order count, assuming o.id is a non-null primary key. For a customer with no shipments this yields zero. Using count(*) would count the retained customer row and yield one."
+    },
+    "sql-outer-joins#1": {
+      "chunk_id": "sql-outer-joins#1",
+      "document_id": "sql-outer-joins",
+      "title": "Keeping unmatched rows in a report",
+      "section": "Filter the match",
+      "path": "data/documents/sql-outer-joins.md",
+      "text": "A LEFT JOIN retains each left-side row even when the join finds no match. Put conditions that define an acceptable right-side match in ON. A WHERE predicate on a right-side value can discard the null-extended row after the join and silently remove customers with no qualifying orders."
+    },
+    "tx-row-locks#2": {
+      "chunk_id": "tx-row-locks#2",
+      "document_id": "tx-row-locks",
+      "title": "Reserving inventory with row locks",
+      "section": "Agree on a lock order",
+      "path": "data/documents/tx-row-locks.md",
+      "text": "A transfer that updates two bins can deadlock with a transfer moving stock the other way. Acquire both row locks in ascending bin ID order in every transfer path. Consistent ordering removes this particular cycle. PostgreSQL can still abort transactions for deadlocks involving other resources, so callers should handle a deadlock failure at the transaction boundary."
+    },
+    "sql-windows#2": {
+      "chunk_id": "sql-windows#2",
+      "document_id": "sql-windows",
+      "title": "Ranking records within each group",
+      "section": "Latest reading per device",
+      "path": "data/documents/sql-windows.md",
+      "text": "Compute row_number() OVER (PARTITION BY device_id ORDER BY sampled_at DESC, id DESC) as pos in a subquery, then filter pos = 1 in the outer query. The id breaks ties when two readings have the same timestamp. Without an ordering that resolves ties, the winning row may vary. Add a final ORDER BY when the presentation order of the resulting devices matters."
+    },
+    "sql-upsert#1": {
+      "chunk_id": "sql-upsert#1",
+      "document_id": "sql-upsert",
+      "title": "Resolving insert conflicts in PostgreSQL",
+      "section": "Use the unique key",
+      "path": "data/documents/sql-upsert.md",
+      "text": "When importing measurements, enforce a unique constraint on (sensor_id, sample_time). Use INSERT with ON CONFLICT on those columns to pick the action for an existing measurement. A SELECT followed by an unconditional INSERT leaves a race between the two statements when parallel importers see the same missing sample."
+    },
+    "sql-upsert#2": {
+      "chunk_id": "sql-upsert#2",
+      "document_id": "sql-upsert",
+      "title": "Resolving insert conflicts in PostgreSQL",
+      "section": "Choose what to preserve",
+      "path": "data/documents/sql-upsert.md",
+      "text": "If the earliest accepted reading is authoritative, use DO NOTHING. If a newer import should correct the reading, use DO UPDATE SET value = EXCLUDED.value. EXCLUDED identifies the proposed input row. Decide separately how to handle an older file replayed after a correction, for example with a version comparison on the update. A unique key establishes identity but does not encode which reading is newer."
+    },
+    "fastapi-validation#2": {
+      "chunk_id": "fastapi-validation#2",
+      "document_id": "fastapi-validation",
+      "title": "Validating a request at the API boundary",
+      "section": "Validate relationships separately",
+      "path": "data/documents/fastapi-validation.md",
+      "text": "A shipment can have individually valid start and end dates in the wrong order. Check this relationship with a model validator after field parsing. In contrast, a product disappearing between validation and checkout depends on database state. Check that invariant in the operation that writes the order. Input validation alone cannot prevent a concurrent change."
+    },
+    "rest-idempotency#2": {
+      "chunk_id": "rest-idempotency#2",
+      "document_id": "rest-idempotency",
+      "title": "Handling retries for a creation request",
+      "section": "Record the outcome",
+      "path": "data/documents/rest-idempotency.md",
+      "text": "Store the key, a fingerprint of the accepted payload, and the created resource ID together with the shipment in one transaction. A unique constraint arbitrates simultaneous submissions. On a matching replay return the recorded outcome. Reject a reused key with a different payload. Document the retention window because a client replaying after expiry can trigger a fresh creation."
+    },
+    "index-composite#1": {
+      "chunk_id": "index-composite#1",
+      "document_id": "index-composite",
+      "title": "Ordering columns in a composite B-tree",
+      "section": "Match the search pattern",
+      "path": "data/documents/index-composite.md",
+      "text": "A typical event query fixes one tenant and asks for a time range. A B-tree on (tenant_id, occurred_at) can narrow the search to that tenant, then traverse its ordered timestamps. A query that filters only by time has a different access pattern because time values from different tenants occupy different parts of the index."
+    },
+    "rest-cursors#1": {
+      "chunk_id": "rest-cursors#1",
+      "document_id": "rest-cursors",
+      "title": "Paging through a changing collection",
+      "section": "Seek from the last record",
+      "path": "data/documents/rest-cursors.md",
+      "text": "Offset pagination can skip or repeat entries when rows ahead of the offset are inserted or deleted between requests. For a newest-first list use a stable ordering by (created_at, id) and encode both fields from the last returned row in a cursor. The unique id resolves ties across a page boundary."
+    },
+    "index-composite#2": {
+      "chunk_id": "index-composite#2",
+      "document_id": "index-composite",
+      "title": "Ordering columns in a composite B-tree",
+      "section": "Check the cost of an index",
+      "path": "data/documents/index-composite.md",
+      "text": "For a tenant's latest events, the same index can be scanned backward within that tenant. Use EXPLAIN with representative values to check the actual plan choice. An index consumes storage and its entries must be maintained as rows change. A separate time-only index is justified by measured cross-tenant queries and the added write cost."
+    },
+    "rest-cursors#2": {
+      "chunk_id": "rest-cursors#2",
+      "document_id": "rest-cursors",
+      "title": "Paging through a changing collection",
+      "section": "Request the next page",
+      "path": "data/documents/rest-cursors.md",
+      "text": "For descending order, query WHERE (created_at, id) < (:time, :id) with the same ORDER BY and a bounded LIMIT. Require non-null cursor fields and keep filters consistent between pages. A cursor avoids counting preceding rows, but an update to an item's ordering field can still move it between pages. Use immutable ordering fields when possible."
+    },
+    "index-plans#1": {
+      "chunk_id": "index-plans#1",
+      "document_id": "index-plans",
+      "title": "Reading row estimates in a query plan",
+      "section": "Compare estimates with observations",
+      "path": "data/documents/index-plans.md",
+      "text": "EXPLAIN displays the optimizer's estimated plan. EXPLAIN ANALYZE executes the statement and adds measured row counts and timings. Compare estimated and actual rows at the earliest node where they diverge. An underestimated join input can make repeated inner scans much more expensive than the planner expected."
+    },
+    "index-plans#2": {
+      "chunk_id": "index-plans#2",
+      "document_id": "index-plans",
+      "title": "Reading row estimates in a query plan",
+      "section": "Investigate a recent data load",
+      "path": "data/documents/index-plans.md",
+      "text": "Suppose a table grew from a few hundred rows to a million during an import. Run ANALYZE to refresh column statistics, then inspect the plan again with production-like filters. Estimated costs use planner units and cannot be read as milliseconds. Use care with EXPLAIN ANALYZE on a write statement because it performs the write."
+    },
+    "tx-isolation#1": {
+      "chunk_id": "tx-isolation#1",
+      "document_id": "tx-isolation",
+      "title": "Snapshots and retries in PostgreSQL",
+      "section": "Observe a consistent view",
+      "path": "data/documents/tx-isolation.md",
+      "text": "At Read Committed, each ordinary SELECT sees a snapshot as of the start of that statement. Two SELECTs in one transaction can see different committed values. Repeatable Read keeps a single snapshot from the first non-transaction-control statement, so a report can read several tables from a consistent view."
+    },
+    "rest-idempotency#1": {
+      "chunk_id": "rest-idempotency#1",
+      "document_id": "rest-idempotency",
+      "title": "Handling retries for a creation request",
+      "section": "Ambiguous delivery",
+      "path": "data/documents/rest-idempotency.md",
+      "text": "A timeout may occur after the server has created a shipment but before the client sees the response. Retrying an ordinary POST can create a second shipment. In this API design, the client supplies a stable idempotency key for the logical operation and reuses it on retries. Scope each key to the caller and operation."
+    },
+    "redis-cache-aside#1": {
+      "chunk_id": "redis-cache-aside#1",
+      "document_id": "redis-cache-aside",
+      "title": "Reading a catalog through a cache",
+      "section": "Read through the application",
+      "path": "data/documents/redis-cache-aside.md",
+      "text": "In cache-aside the application checks Redis for a product first. On a miss it reads the authoritative database, stores the result with a time to live, then returns it. Pick a lifetime that reflects how long a stale catalog entry is acceptable. A cache outage can send many concurrent misses to the database, so size the fallback path deliberately."
+    },
+    "redis-expiration#2": {
+      "chunk_id": "redis-expiration#2",
+      "document_id": "redis-expiration",
+      "title": "Expiry and memory eviction in Redis",
+      "section": "Keep a cache miss recoverable",
+      "path": "data/documents/redis-expiration.md",
+      "text": "A worker caching a thumbnail lookup for an hour must still be able to recreate it after five minutes. Track evicted_keys and expired_keys separately when investigating early misses. A rise in evictions under load points to memory capacity or policy. Changing the TTL alone may do little if large new entries keep displacing older ones."
+    },
+    "redis-expiration#1": {
+      "chunk_id": "redis-expiration#1",
+      "document_id": "redis-expiration",
+      "title": "Expiry and memory eviction in Redis",
+      "section": "Two reasons a key disappears",
+      "path": "data/documents/redis-expiration.md",
+      "text": "A TTL sets a time limit on a key's logical lifetime. Eviction responds to memory pressure when Redis reaches its configured maxmemory limit. An evictable cache key can disappear before its TTL runs out. A noeviction configuration can reject memory-growing writes when memory is full, even if some keys will expire later."
+    },
+    "redis-stampede#1": {
+      "chunk_id": "redis-stampede#1",
+      "document_id": "redis-stampede",
+      "title": "Coalescing cache refreshes",
+      "section": "Handle a hot key expiring",
+      "path": "data/documents/redis-stampede.md",
+      "text": "When a popular entry expires, many requests may observe the same miss and start identical database reads. Coalesce concurrent refreshes for that key so one caller computes the new value and others wait briefly or use an acceptable stale value. Randomizing TTLs spreads expirations across different keys, but cannot by itself coordinate readers of one hot key."
+    },
+    "rest-conditional#2": {
+      "chunk_id": "rest-conditional#2",
+      "document_id": "rest-conditional",
+      "title": "Conditional writes with entity tags",
+      "section": "Resolve an editing conflict",
+      "path": "data/documents/rest-conditional.md",
+      "text": "Two editors load revision 8 of a product description. The first update creates revision 9. The second editor's request with the revision 8 tag must not overwrite it. Fetch the latest representation and let the editor reconcile changes before another submission. Comparing versions in one query and writing unconditionally later would reintroduce a race."
+    },
+    "rest-conditional#1": {
+      "chunk_id": "rest-conditional#1",
+      "document_id": "rest-conditional",
+      "title": "Conditional writes with entity tags",
+      "section": "Detect a stale edit",
+      "path": "data/documents/rest-conditional.md",
+      "text": "Return a strong ETag identifying a resource version when a client reads it. The client sends that tag in If-Match when updating. Compare the tag with the current version and apply the update atomically. If another client changed the version in the meantime, the precondition fails and the server can return HTTP 412."
+    },
+    "rest-status#1": {
+      "chunk_id": "rest-status#1",
+      "document_id": "rest-status",
+      "title": "Reporting asynchronous work to a client",
+      "section": "Separate acceptance from completion",
+      "path": "data/documents/rest-status.md",
+      "text": "An export may take longer than an HTTP request should stay open. Respond with 202 Accepted once the server has accepted the work for processing. Include the job ID and a status resource where the client can observe progress. Acceptance alone makes no promise that the export will succeed."
+    },
+    "rest-status#2": {
+      "chunk_id": "rest-status#2",
+      "document_id": "rest-status",
+      "title": "Reporting asynchronous work to a client",
+      "section": "Expose the outcome",
+      "path": "data/documents/rest-status.md",
+      "text": "For example, POST /exports can create job e17 and return /exports/e17 as the monitor URL. A GET there can return queued, running, succeeded, or failed. Store a result link when the file becomes available and an actionable message on failure. A client that treats the initial 202 response as a download URL has skipped the job's completion step."
+    },
+    "jwt-validation#2": {
+      "chunk_id": "jwt-validation#2",
+      "document_id": "jwt-validation",
+      "title": "Checking a JWT at a resource server",
+      "section": "One issuer, two services",
+      "path": "data/documents/jwt-validation.md",
+      "text": "Suppose the same issuer creates tokens for a catalog and a billing API. A correctly signed catalog token still has the wrong audience for billing. Reject it at the billing service. After token validation, check the permission for the requested operation and resource. A valid identity alone does not authorize access to every customer's invoice."
+    },
+    "jwt-validation#1": {
+      "chunk_id": "jwt-validation#1",
+      "document_id": "jwt-validation",
+      "title": "Checking a JWT at a resource server",
+      "section": "Verify the intended use",
+      "path": "data/documents/jwt-validation.md",
+      "text": "A resource server should select an allowed signing algorithm from its own configuration and verify the signature with trusted key material. Check the issuer and intended audience against configured values. Enforce the application's required expiration and time claims. Decoding a JWT payload merely reveals the claims and gives no assurance about who issued them."
+    },
+    "auth-bearer#2": {
+      "chunk_id": "auth-bearer#2",
+      "document_id": "auth-bearer",
+      "title": "Transporting bearer access tokens",
+      "section": "Choose a response for the caller",
+      "path": "data/documents/auth-bearer.md",
+      "text": "A client calling the orders API with an expired bearer token can receive a 401 response with a Bearer challenge indicating invalid_token. When the token is valid but lacks the required scope, a 403 response with insufficient_scope distinguishes the authorization failure. Requesting another token with the same limited permissions will leave that failure unchanged."
+    },
+    "auth-bearer#1": {
+      "chunk_id": "auth-bearer#1",
+      "document_id": "auth-bearer",
+      "title": "Transporting bearer access tokens",
+      "section": "Protect possession of the token",
+      "path": "data/documents/auth-bearer.md",
+      "text": "A bearer token authorizes its holder without separate proof of possession. Send it in the Authorization header over TLS. Avoid placing a token in the URL because URLs can appear in access logs, browser history, or copied links. Redact authorization headers in request logging so routine diagnostics do not retain reusable credentials."
+    },
+    "auth-passwords#2": {
+      "chunk_id": "auth-passwords#2",
+      "document_id": "auth-passwords",
+      "title": "Storing password verifiers",
+      "section": "Raise the cost gradually",
+      "path": "data/documents/auth-passwords.md",
+      "text": "Benchmark verification under realistic login concurrency before raising the cost. On a successful login with an older encoding, the server briefly has the submitted password and can rehash it with the current parameters. Accounts that never return need a separate migration or reset policy. Keep the plaintext password out of logs and durable storage."
+    },
+    "auth-passwords#1": {
+      "chunk_id": "auth-passwords#1",
+      "document_id": "auth-passwords",
+      "title": "Storing password verifiers",
+      "section": "Use a dedicated password hash",
+      "path": "data/documents/auth-passwords.md",
+      "text": "Store a salted, configurable password hash such as Argon2id. A unique random salt lets two users with the same password have different stored verifiers. The work and memory settings make each guess more expensive. Use the library's verification operation against the stored encoding, which ordinarily includes the algorithm, salt, and cost parameters."
+    },
+    "docker-build#2": {
+      "chunk_id": "docker-build#2",
+      "document_id": "docker-build",
+      "title": "Separating build tools from a runtime image",
+      "section": "Match runtime dependencies",
+      "path": "data/documents/docker-build.md",
+      "text": "Suppose a builder produces a compiled service in /out/service. Copy that file into the runtime stage and set its entry point. A dynamically linked binary still needs a compatible loader and shared libraries. A successful compile alone does not prove that the final image starts. Run a startup check against the final stage to catch missing runtime dependencies."
+    },
+    "docker-build#1": {
+      "chunk_id": "docker-build#1",
+      "document_id": "docker-build",
+      "title": "Separating build tools from a runtime image",
+      "section": "Copy only the runtime artifact",
+      "path": "data/documents/docker-build.md",
+      "text": "In a multi-stage Dockerfile the builder stage installs the compiler and builds the application. The final stage starts from a fresh runtime base and copies selected output from the builder using COPY --from. Tools in the builder do not enter the final image unless copied or reinstalled there."
+    },
+    "docker-volumes#1": {
+      "chunk_id": "docker-volumes#1",
+      "document_id": "docker-volumes",
+      "title": "Managing database data outside a container",
+      "section": "Choose the persistence boundary",
+      "path": "data/documents/docker-volumes.md",
+      "text": "A container's writable layer is tied to that container. Replacing a database container can discard files kept only in that layer. Mount a named volume at the database's actual data directory so a replacement can attach the same data. Check the directory used by the specific image and version before mounting it."
+    },
+    "docker-volumes#2": {
+      "chunk_id": "docker-volumes#2",
+      "document_id": "docker-volumes",
+      "title": "Managing database data outside a container",
+      "section": "Test a restore separately",
+      "path": "data/documents/docker-volumes.md",
+      "text": "A volume lets data survive a normal container replacement. It cannot recover a table someone dropped or a failed storage device by itself. Use a database-consistent backup and rehearse restoring to a separate location. Removing a volume explicitly can remove the only durable copy, even when the service definition still contains the same volume name."
+    },
+    "redis-stampede#2": {
+      "chunk_id": "redis-stampede#2",
+      "document_id": "redis-stampede",
+      "title": "Coalescing cache refreshes",
+      "section": "Use a bounded refresh lease",
+      "path": "data/documents/redis-stampede.md",
+      "text": "A cross-process refresh lease can use SET with NX and a short expiry plus a unique owner token. Release the lease only if the stored token still belongs to the caller, using an atomic comparison and delete. A stalled owner may outlive its lease, so duplicate refreshes remain possible. Treat the lease as load control for cache fills."
+    }
+  }
+}

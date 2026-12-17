@@ -1,0 +1,293 @@
+[
+  {
+    "id": "q01",
+    "question": "Our warehouse client is synchronous and sometimes stalls. How should its FastAPI endpoint be declared?",
+    "expected_document_ids": [
+      "fastapi-async"
+    ],
+    "expected_answer": "An ordinary def path operation can run the blocking SDK in FastAPI's worker thread pool."
+  },
+  {
+    "id": "q02",
+    "question": "What response does the stock adjustment endpoint give for a quantity of zero?",
+    "expected_document_ids": [
+      "fastapi-validation"
+    ],
+    "expected_answer": "A gt=0 field rejects the input before the handler writes, with HTTP 422 under default FastAPI validation."
+  },
+  {
+    "id": "q03",
+    "question": "Why did moving to four API workers increase database connection usage?",
+    "expected_document_ids": [
+      "fastapi-lifespan"
+    ],
+    "expected_answer": "Each worker creates its own pool during lifespan. Four pools of ten may use forty connections."
+  },
+  {
+    "id": "q04",
+    "question": "Where should the JSON parser and missing-route handler go in an Express application?",
+    "expected_document_ids": [
+      "express-middleware"
+    ],
+    "expected_answer": "Register the parser before routes that use req.body and the missing-route handler after routers."
+  },
+  {
+    "id": "q05",
+    "question": "The CSV endpoint failed after sending the header. How should our Express error handler respond?",
+    "expected_document_ids": [
+      "express-errors"
+    ],
+    "expected_answer": "When res.headersSent is true, delegate with next(err). A second status and body cannot safely be sent."
+  },
+  {
+    "id": "q06",
+    "question": "My Node writer returned false. Should I send the last chunk again when it drains?",
+    "expected_document_ids": [
+      "node-streams"
+    ],
+    "expected_answer": "The write already accepted the chunk. Pause until drain, then continue with the next chunk."
+  },
+  {
+    "id": "q07",
+    "question": "How can I list every customer with a shipped-order count, including customers with zero shipments?",
+    "expected_document_ids": [
+      "sql-outer-joins"
+    ],
+    "expected_answer": "Use a LEFT JOIN with the shipped predicate in ON, group by customer, and count a non-null order key."
+  },
+  {
+    "id": "q08",
+    "question": "Two importers receive the same sensor sample. How can we keep the earliest accepted value?",
+    "expected_document_ids": [
+      "sql-upsert"
+    ],
+    "expected_answer": "Enforce uniqueness on sensor_id and sample_time and use ON CONFLICT DO NOTHING."
+  },
+  {
+    "id": "q09",
+    "question": "How can a query pick exactly one newest sensor reading per device when timestamps tie?",
+    "expected_document_ids": [
+      "sql-windows"
+    ],
+    "expected_answer": "Partition row_number by device, order by timestamp descending then unique ID descending, and filter position one."
+  },
+  {
+    "id": "q10",
+    "question": "A query fixes a tenant and filters events by time. What column order fits a B-tree?",
+    "expected_document_ids": [
+      "index-composite"
+    ],
+    "expected_answer": "Place tenant_id before occurred_at so the range scan can run within one tenant."
+  },
+  {
+    "id": "q11",
+    "question": "How can I tell whether a slow join processed far more rows than the optimizer predicted?",
+    "expected_document_ids": [
+      "index-plans"
+    ],
+    "expected_answer": "Use EXPLAIN ANALYZE and compare actual and estimated rows starting with the earliest divergence."
+  },
+  {
+    "id": "q12",
+    "question": "A report saw two committed balances inside a single PostgreSQL transaction. How can we give its reads one snapshot?",
+    "expected_document_ids": [
+      "tx-isolation"
+    ],
+    "expected_answer": "Read Committed uses a new statement snapshot. Repeatable Read gives a consistent transaction snapshot."
+  },
+  {
+    "id": "q13",
+    "question": "How can opposite inventory transfers avoid deadlocking on the two bin rows?",
+    "expected_document_ids": [
+      "tx-row-locks"
+    ],
+    "expected_answer": "Acquire both row locks in the same ordering, such as ascending bin ID, across every transfer path."
+  },
+  {
+    "id": "q14",
+    "question": "In a catalog update, when should I invalidate the Redis entry and what race remains?",
+    "expected_document_ids": [
+      "redis-cache-aside"
+    ],
+    "expected_answer": "Delete after committing the database write. An in-flight reader may still refill stale data, whose lifetime a TTL bounds."
+  },
+  {
+    "id": "q15",
+    "question": "Why did a cached thumbnail disappear long before its one-hour TTL elapsed?",
+    "expected_document_ids": [
+      "redis-expiration"
+    ],
+    "expected_answer": "A memory eviction can remove the key early. Inspect evicted_keys and maxmemory policy."
+  },
+  {
+    "id": "q16",
+    "question": "One popular cached item expires and a thousand readers hit the database. How can I reduce the burst?",
+    "expected_document_ids": [
+      "redis-stampede"
+    ],
+    "expected_answer": "Coalesce refreshes per key. TTL jitter spreads expiry across keys but cannot coordinate callers refreshing the same key."
+  },
+  {
+    "id": "q17",
+    "question": "What should a shipment client reuse when a POST times out after the shipment might already exist?",
+    "expected_document_ids": [
+      "rest-idempotency"
+    ],
+    "expected_answer": "Reuse the logical operation's idempotency key. The service can return the previously recorded result for the same payload."
+  },
+  {
+    "id": "q18",
+    "question": "Why does a newest-first cursor need an ID as well as a creation time?",
+    "expected_document_ids": [
+      "rest-cursors"
+    ],
+    "expected_answer": "The ID breaks timestamp ties. The cursor stores both values and the next query seeks using that same ordering."
+  },
+  {
+    "id": "q19",
+    "question": "What HTTP precondition prevents a second editor from overwriting a newer description?",
+    "expected_document_ids": [
+      "rest-conditional"
+    ],
+    "expected_answer": "Send the strong ETag in If-Match. Atomically check the version and use HTTP 412 on a stale edit."
+  },
+  {
+    "id": "q20",
+    "question": "Does HTTP 202 mean my export succeeded, and where can I find out what happened?",
+    "expected_document_ids": [
+      "rest-status"
+    ],
+    "expected_answer": "It means accepted for processing. Poll the supplied status resource for the outcome and result link."
+  },
+  {
+    "id": "q21",
+    "question": "A catalog token has a good signature. Why would billing reject it?",
+    "expected_document_ids": [
+      "jwt-validation"
+    ],
+    "expected_answer": "The audience must match billing. A valid signature alone does not establish the intended recipient."
+  },
+  {
+    "id": "q22",
+    "question": "An access token is valid but lacks the orders scope. Which response distinguishes this from an expired token?",
+    "expected_document_ids": [
+      "auth-bearer"
+    ],
+    "expected_answer": "Use 403 with insufficient_scope for the valid limited token and 401 with a Bearer invalid_token challenge for expiration."
+  },
+  {
+    "id": "q23",
+    "question": "When can a login service upgrade an old password hash without asking for a reset?",
+    "expected_document_ids": [
+      "auth-passwords"
+    ],
+    "expected_answer": "After successful verification, rehash the submitted password with the current cost and store the updated verifier."
+  },
+  {
+    "id": "q24",
+    "question": "Our compiled service exists in the final image but fails to start. What can be missing after a multi-stage copy?",
+    "expected_document_ids": [
+      "docker-build"
+    ],
+    "expected_answer": "A dynamically linked binary needs a compatible loader and runtime libraries. Check startup in the final image."
+  },
+  {
+    "id": "q25",
+    "question": "Compose publishes Postgres as 15432:5432. Which address should the web container and a host SQL client use?",
+    "expected_document_ids": [
+      "docker-network"
+    ],
+    "expected_answer": "The sibling connects to db:5432 on the shared network. The host uses localhost:15432."
+  },
+  {
+    "id": "q26",
+    "question": "Will a named Docker volume recover an accidentally dropped database table?",
+    "expected_document_ids": [
+      "docker-volumes"
+    ],
+    "expected_answer": "A volume preserves files across container replacements. For a dropped table use a database-consistent backup and tested restore."
+  },
+  {
+    "id": "q27",
+    "question": "PostgreSQL returned SQLSTATE 40001 during checkout. Which part of the work must be repeated?",
+    "expected_document_ids": [
+      "tx-isolation"
+    ],
+    "expected_answer": "Restart the entire transaction, including the reads on which later decisions depend."
+  },
+  {
+    "id": "q28",
+    "question": "Statistics look wrong after a bulk import. What maintenance operation should I try?",
+    "expected_document_ids": [
+      "index-plans"
+    ],
+    "expected_answer": "Run ANALYZE to refresh column statistics and check the plan again with representative filters."
+  },
+  {
+    "id": "q29",
+    "question": "Why must a worker compare its token before releasing a Redis refresh lease?",
+    "expected_document_ids": [
+      "redis-stampede"
+    ],
+    "expected_answer": "Its lease may have expired and another worker may own the key. Atomically compare the owner token and delete."
+  },
+  {
+    "id": "q30",
+    "question": "How do rejected async handlers in Express 5 reach the central error middleware?",
+    "expected_document_ids": [
+      "express-errors"
+    ],
+    "expected_answer": "Express 5 forwards a rejection from a returned promise into error handling. Register the four-parameter handler after routes."
+  },
+  {
+    "id": "q31",
+    "question": "Why keep an access token out of a query string if the connection already uses TLS?",
+    "expected_document_ids": [
+      "auth-bearer"
+    ],
+    "expected_answer": "URLs may be recorded in logs or browser history or shared. Send the bearer token in the Authorization header."
+  },
+  {
+    "id": "q32",
+    "question": "What database mechanism can arbitrate simultaneous submissions for the same logical identity?",
+    "expected_document_ids": [
+      "rest-idempotency",
+      "sql-upsert"
+    ],
+    "expected_answer": "A unique constraint on the identity or scoped idempotency key arbitrates concurrent inserts."
+  },
+  {
+    "id": "q33",
+    "question": "Why did count(*) report one order for a customer with no matching orders?",
+    "expected_document_ids": [
+      "sql-outer-joins"
+    ],
+    "expected_answer": "The LEFT JOIN keeps a null-extended customer row. Count a non-null right-side order ID to get zero."
+  },
+  {
+    "id": "q34",
+    "question": "Why might an application need to resolve its database service name again after a container replacement?",
+    "expected_document_ids": [
+      "docker-network"
+    ],
+    "expected_answer": "Internal IPs may change while the service name remains stable. Reconnect using the service name."
+  },
+  {
+    "id": "q35",
+    "question": "How long should I bake a loaf of sourdough?",
+    "expected_document_ids": [],
+    "expected_answer": "Abstain. The corpus contains no bread-baking instructions."
+  },
+  {
+    "id": "q36",
+    "question": "What is the exact Redis memory limit configured in my production cluster?",
+    "expected_document_ids": [],
+    "expected_answer": "Abstain. The corpus describes eviction and limits but contains no measurements or deployment configuration for this cluster."
+  },
+  {
+    "id": "q37",
+    "question": "What is the recommended PostgreSQL replication slot retention for our disaster recovery site?",
+    "expected_document_ids": [],
+    "expected_answer": "Abstain. No document specifies this site's replication policy or a slot retention value."
+  }
+]

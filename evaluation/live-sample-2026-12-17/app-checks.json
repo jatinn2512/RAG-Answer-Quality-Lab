@@ -1,0 +1,106 @@
+[
+  {
+    "id": "q06",
+    "question": "My Node writer returned false. Should I send the last chunk again when it drains?",
+    "http_status": 200,
+    "response": {
+      "chunks": [
+        {
+          "chunk_id": "node-streams#1",
+          "document_id": "node-streams",
+          "title": "Backpressure in a Node.js stream",
+          "section": "Respect the writable buffer",
+          "path": "data/documents/node-streams.md",
+          "text": "A writable stream returning false from write means its buffer reached the high-water mark. The chunk has already been accepted. Pause production and wait for drain before writing more. Rewriting that chunk on drain duplicates data. Continuing to enqueue chunks can exhaust memory when a client or disk is slow.",
+          "score": 0.691534161567688
+        },
+        {
+          "chunk_id": "node-streams#2",
+          "document_id": "node-streams",
+          "title": "Backpressure in a Node.js stream",
+          "section": "Pipe a large export",
+          "path": "data/documents/node-streams.md",
+          "text": "For a generated CSV, connect the readable, any transform, and the response destination with pipeline. Pipeline propagates backpressure across the chain and reports errors through its callback or promise. Decide how to handle a disconnected client because a failed pipeline may destroy the response stream. Measure memory with a deliberately slow destination when testing a large export.",
+          "score": 0.5374714136123657
+        },
+        {
+          "chunk_id": "express-errors#2",
+          "document_id": "express-errors",
+          "title": "Propagating Express errors to one handler",
+          "section": "A partially written response",
+          "path": "data/documents/express-errors.md",
+          "text": "An export endpoint might have written a CSV header before its file read fails. When res.headersSent is true, delegate with next(err) so Express can finish error handling for the open connection. Sending a second status and JSON body at that point would produce an invalid response. For errors before headers go out, send a stable client message and log internal details on the server.",
+          "score": 0.3974631130695343
+        },
+        {
+          "chunk_id": "redis-cache-aside#2",
+          "document_id": "redis-cache-aside",
+          "title": "Reading a catalog through a cache",
+          "section": "Invalidate after a write",
+          "path": "data/documents/redis-cache-aside.md",
+          "text": "Commit the catalog update before deleting the cached product key. Deleting first lets a reader refill the cache from the old committed record while the writer is still working. Even deletion after commit leaves a race with an already-running reader. A bounded lifetime limits how long a late stale refill can survive.",
+          "score": 0.3802374601364136
+        }
+      ],
+      "status": "answered",
+      "answer": "You should not send the last chunk again when it drains because doing so duplicates data. [node-streams#1]",
+      "claims": [
+        {
+          "text": "You should not send the last chunk again when it drains because doing so duplicates data.",
+          "chunk_id": "node-streams#1",
+          "quote": "Rewriting that chunk on drain duplicates data."
+        }
+      ]
+    },
+    "verified_quote_count": 1
+  },
+  {
+    "id": "q35",
+    "question": "How long should I bake a loaf of sourdough?",
+    "http_status": 200,
+    "response": {
+      "chunks": [
+        {
+          "chunk_id": "redis-cache-aside#1",
+          "document_id": "redis-cache-aside",
+          "title": "Reading a catalog through a cache",
+          "section": "Read through the application",
+          "path": "data/documents/redis-cache-aside.md",
+          "text": "In cache-aside the application checks Redis for a product first. On a miss it reads the authoritative database, stores the result with a time to live, then returns it. Pick a lifetime that reflects how long a stale catalog entry is acceptable. A cache outage can send many concurrent misses to the database, so size the fallback path deliberately.",
+          "score": 0.1655537337064743
+        },
+        {
+          "chunk_id": "redis-stampede#2",
+          "document_id": "redis-stampede",
+          "title": "Coalescing cache refreshes",
+          "section": "Use a bounded refresh lease",
+          "path": "data/documents/redis-stampede.md",
+          "text": "A cross-process refresh lease can use SET with NX and a short expiry plus a unique owner token. Release the lease only if the stored token still belongs to the caller, using an atomic comparison and delete. A stalled owner may outlive its lease, so duplicate refreshes remain possible. Treat the lease as load control for cache fills.",
+          "score": 0.13401579856872559
+        },
+        {
+          "chunk_id": "rest-status#1",
+          "document_id": "rest-status",
+          "title": "Reporting asynchronous work to a client",
+          "section": "Separate acceptance from completion",
+          "path": "data/documents/rest-status.md",
+          "text": "An export may take longer than an HTTP request should stay open. Respond with 202 Accepted once the server has accepted the work for processing. Include the job ID and a status resource where the client can observe progress. Acceptance alone makes no promise that the export will succeed.",
+          "score": 0.13036835193634033
+        },
+        {
+          "chunk_id": "redis-expiration#2",
+          "document_id": "redis-expiration",
+          "title": "Expiry and memory eviction in Redis",
+          "section": "Keep a cache miss recoverable",
+          "path": "data/documents/redis-expiration.md",
+          "text": "A worker caching a thumbnail lookup for an hour must still be able to recreate it after five minutes. Track evicted_keys and expired_keys separately when investigating early misses. A rise in evictions under load points to memory capacity or policy. Changing the TTL alone may do little if large new entries keep displacing older ones.",
+          "score": 0.10170851647853851
+        }
+      ],
+      "status": "insufficient_context",
+      "answer": "The available documents do not contain enough information to answer this question.",
+      "claims": []
+    },
+    "verified_quote_count": 0
+  }
+]
